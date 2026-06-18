@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% from "_macros.html" import csrf_field with context %}
+
+{% block title %}Postmark Settings{% endblock %}
+
+{% block content %}
+<h1>Postmark</h1>
+
+<div class="card">
+    <h2>Configuration</h2>
+    {% if config %}
+    <div class="alert alert--info" style="margin-bottom:1em;">
+        <strong>Status:</strong> {% if addon and addon.is_enabled %}Enabled{% else %}Disabled{% endif %}
+    </div>
+    {% endif %}
+
+    <form method="post" action="/admin/notifications/postmark/save" class="form">
+        {{ csrf_field() }}
+        <div class="form-group">
+            <label for="api_token">Postmark API Token</label>
+            <input type="password" id="api_token" name="api_token"
+                   value="{{ config.get('api_token', '') }}"
+                   placeholder="Postmark server token" />
+        </div>
+
+        <div class="form-group">
+            <label for="from_address">From Address</label>
+            <input type="email" id="from_address" name="from_address"
+                   value="{{ config.get('from_address', '') }}"
+                   placeholder="noreply@yourdomain.com" />
+        </div>
+
+        <div class="form-group">
+            <label>
+                <input type="checkbox" name="is_enabled" {% if addon and addon.is_enabled %}checked{% endif %} />
+                Only one provider per channel can be enabled at a time.
+            </label>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn--primary">Save Configuration</button>
+        </div>
+    </form>
+</div>
+{% endblock %}
