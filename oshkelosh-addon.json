@@ -1,0 +1,9 @@
+{
+  "addon_id": "postmark",
+  "addon_name": "Postmark",
+  "addon_description": "Send transactional emails via Postmark.",
+  "category": "notification",
+  "version": "1.0.0",
+  "min_oshkelosh_version": "0.1.0",
+  "python_requires": ">=3.11"
+}
